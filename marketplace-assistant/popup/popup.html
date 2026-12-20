@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Marketplace Assistant</title>
+  <link rel="stylesheet" href="../lib/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="empty" class="hidden pad">
+    <p><strong>No stores yet.</strong></p>
+    <p class="muted">Add a store and import its inventory in Settings.</p>
+    <button id="openSettings1">Open Settings</button>
+  </div>
+
+  <div id="app" class="hidden">
+    <header>
+      <select id="storePick" aria-label="Store"></select>
+      <button id="openSettings" class="secondary icon" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+    <div class="bar">
+      <span id="todayCount"></span>
+      <span id="pageState" class="small"></span>
+    </div>
+    <nav id="tabs"></nav>
+    <input type="text" id="search" placeholder="Search year, make, model, stock or VIN" aria-label="Search">
+    <ul id="list"></ul>
+
+    <section id="detail" class="hidden">
+      <div class="dhead">
+        <div>
+          <strong id="dTitle"></strong>
+          <div class="muted small" id="dSub"></div>
+        </div>
+        <button id="dClose" class="secondary icon" aria-label="Close">×</button>
+      </div>
+      <div id="dFlags"></div>
+      <div id="dActions"></div>
+      <details>
+        <summary class="small">Description preview</summary>
+        <pre id="dDesc"></pre>
+      </details>
+      <div id="dMsg"></div>
+    </section>
+  </div>
+
+  <script src="../lib/fields.js"></script>
+  <script src="../lib/template.js"></script>
+  <script src="../lib/inventory.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="../content/fb-selectors.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

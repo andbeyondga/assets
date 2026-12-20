@@ -1,0 +1,8 @@
+.top { display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.top img { border-radius: 6px; }
+main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+.preview { white-space: pre-wrap; background: #f9fafb; border: 1px solid var(--line); border-radius: 6px; padding: 12px; font: 13px/1.5 system-ui, sans-serif; margin: 0 0 12px; max-height: 320px; overflow: auto; }
+#mapTable select { padding: 5px 8px; }
+#mapTable td.sample { color: var(--muted); font-size: 12px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filebtn { display: inline-block; margin: 0; font-weight: 600; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+.req { color: var(--red); }

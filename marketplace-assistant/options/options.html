@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Marketplace Assistant Settings</title>
+  <link rel="stylesheet" href="../lib/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../icons/icon48.png" alt="" width="32" height="32">
+    <h1>Marketplace Assistant</h1>
+  </header>
+
+  <main>
+    <section class="card" id="you">
+      <h2>You</h2>
+      <label for="userName">Your name <span class="hint">shown as "Posted by" in reports</span></label>
+      <div class="row">
+        <input type="text" id="userName" placeholder="Sal">
+        <button id="saveUser" class="secondary">Save name</button>
+      </div>
+      <div id="userMsg"></div>
+    </section>
+
+    <section class="card" id="stores">
+      <h2>Stores</h2>
+      <div class="row">
+        <div>
+          <label for="storePick">Store</label>
+          <select id="storePick"></select>
+        </div>
+        <button id="addStore" class="secondary">Add a store</button>
+      </div>
+
+      <form id="storeForm" class="hidden" autocomplete="off">
+        <h3 id="storeFormTitle">Store details</h3>
+        <label for="sName">Dealership name</label>
+        <input type="text" id="sName">
+        <div class="row">
+          <div>
+            <label for="sLimit">Daily posting limit</label>
+            <input type="number" id="sLimit">
+          </div>
+          <div>
+            <label for="sPhotos">Max photos per listing</label>
+            <input type="number" id="sPhotos">
+          </div>
+          <div>
+            <label for="sCondNew">Condition for new vehicles</label>
+            <select id="sCondNew"></select>
+          </div>
+          <div>
+            <label for="sCondUsed">Condition for used vehicles</label>
+            <select id="sCondUsed"></select>
+          </div>
+        </div>
+        <label for="sTemplate">Description template</label>
+        <p class="muted small">Placeholders: <span id="placeholderList"></span>. A line whose placeholders are all empty is left out.</p>
+        <textarea id="sTemplate" rows="14"></textarea>
+        <div class="row"><button type="button" id="resetTemplate" class="secondary">Reset to starter template</button></div>
+        <label for="sDisclaimer">Disclaimer <span class="hint">goes where {disclaimer} is in the template</span></label>
+        <textarea id="sDisclaimer" rows="3"></textarea>
+        <h3>Preview with a sample vehicle</h3>
+        <pre id="preview" class="preview"></pre>
+        <div class="row">
+          <button type="submit" id="saveStore">Save store</button>
+          <button type="button" id="deleteStore" class="danger">Delete store</button>
+        </div>
+        <div id="storeMsg"></div>
+      </form>
+    </section>
+
+    <section class="card" id="import">
+      <h2>Import inventory</h2>
+      <p class="muted">Pick the CSV export for <strong class="storeNameText">this store</strong>. Vehicles are matched by VIN. Posted vehicles missing from the new file are flagged Needs removal.</p>
+      <input type="file" id="csvFile" accept=".csv,text/csv">
+      <div id="mapping" class="hidden">
+        <h3>Match your columns</h3>
+        <p class="muted small">We guessed where we could. This match is saved for the store, so next time you just pick the file.</p>
+        <table id="mapTable"><thead><tr><th>Our field</th><th>Column in your file</th><th>First row</th></tr></thead><tbody></tbody></table>
+        <div class="row" style="margin-top:12px">
+          <button id="runImport">Import <span id="rowCount"></span></button>
+          <button id="cancelImport" class="secondary">Cancel</button>
+        </div>
+      </div>
+      <div id="importMsg"></div>
+      <div id="photoAccess" class="hidden">
+        <p class="small">Chrome needs your OK once to download photos from: <span id="photoHosts"></span></p>
+        <button id="allowPhotos" class="secondary">Allow photo downloads</button>
+      </div>
+    </section>
+
+    <section class="card" id="reports">
+      <h2>Posting report</h2>
+      <p class="muted">Download a CSV of everything posted for <strong class="storeNameText">this store</strong> between two dates.</p>
+      <div class="row">
+        <div><label for="from">From</label><input type="date" id="from"></div>
+        <div><label for="to">To</label><input type="date" id="to"></div>
+        <button id="exportLog">Download report</button>
+      </div>
+      <div id="exportMsg"></div>
+    </section>
+
+    <section class="card" id="backup">
+      <h2>Backup and restore</h2>
+      <p class="muted">Your stores, queues and listing links live only in this Chrome profile. Download a backup every week or so, and before moving to a new computer.</p>
+      <div class="row">
+        <button id="doBackup" class="secondary">Download backup</button>
+        <label class="shrink filebtn">Restore from backup<input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
+      </div>
+      <div id="backupMsg"></div>
+    </section>
+  </main>
+
+  <script src="../lib/fields.js"></script>
+  <script src="../lib/csv.js"></script>
+  <script src="../lib/template.js"></script>
+  <script src="../lib/inventory.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
